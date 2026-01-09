@@ -1,20 +1,19 @@
-import React from 'react'
-import { fetchGIF, fetchPhotos, fetchVideos } from './api/mediaApi'
+import { Route, Routes } from 'react-router-dom'
+import HomePage from './Pages/HomePage'
+import CollectionPage from './Pages/CollectionPage'
+import Navbar from './components/Navbar'
+
+
 
 const App = () => {
   return (
-    <div className='h-screen bg-black text-white'>
-      <button className='bg-emerald-600 px-4 py-2 rounded-sm m-5 cursor-pointer active:scale-97' onClick={()=>{
-        fetchPhotos('cat')
-      }}>Get Photos</button>
-
-      <button className='bg-emerald-600 px-4 py-2 rounded-sm m-5 cursor-pointer active:scale-97' onClick={()=>{
-        fetchVideos('cat')
-      }}>Get Videos</button>
-
-      <button className='bg-emerald-600 px-4 py-2 rounded-sm m-5 cursor-pointer active:scale-97' onClick={()=>{
-        fetchGIF('cat')
-      }}>Get GIFs</button>
+    <div className='min-h-screen text-white w-full bg-gray-950'>
+      
+      <Navbar />
+      <Routes>
+        <Route path='/' element={<HomePage />} />
+        <Route path='/collection' element={<CollectionPage />} />
+      </Routes>
     </div>
 
     

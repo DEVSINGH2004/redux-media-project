@@ -10,16 +10,16 @@ export async function  fetchPhotos(query,page,per_page){
         headers:{Authorization:`Client-ID ${UNSPLASH_KEY}`}
     })
 
-    console.log(ans.data.results);
+    return ans.data;
 }
 
-export async function  fetchVideos(query,per_page=1){
+export async function  fetchVideos(query,per_page=10){
     let ans = await axios.get('https://api.pexels.com/videos/search',{
         params:{query,per_page},
         headers:{Authorization:`${PEXELS_KEY}`}
     })
 
-    console.log(ans.data.videos);
+    return ans.data
 }
 
 
@@ -28,5 +28,5 @@ export async function fetchGIF(query,limit=10){
         params:{q:query,key:TENOR_KEY,limit}
     })
 
-    console.log(ans.data.results);
+   return ans
 }
